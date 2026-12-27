@@ -140,7 +140,7 @@ def test_llm_loop_orders_only_after_yes(chat, fake):
     c = chat("auto")
     turn = c.say("a masala dosa please")
     assert turn["tools"] == ["search_restaurants", "add_to_cart", "preview_order"]
-    assert turn["preview"]["total"] == 343 and turn["engine"] == "gemini-3.8-flash" and turn["cost_usd"] > 0
+    assert turn["preview"]["total"] == 343 and turn["engine"] == "gemini-3.5-flash-lite" and turn["cost_usd"] > 0
     assert "place_order" not in {t["function"]["name"] for t in fake.requests[0]["tools"]}
     # Gemini needs its signature back on the next request.
     sent = fake.requests[1]["messages"][-2]["tool_calls"][0]

@@ -438,12 +438,12 @@ def add_group_item(code: str, body: FriendItem, db: Db):
 
 # --- Pages ------------------------------------------------------------------
 
-@app.get("/healthz")
+@app.api_route("/healthz", methods=["GET", "HEAD"])
 def health():
     return {"ok": True, "dishes": len(catalog.DISHES), "llm_models_ready": len(llm.available_models())}
 
 
-@app.get("/", include_in_schema=False)
+@app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
 def home():
     return FileResponse(STATIC / "index.html")
 

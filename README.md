@@ -8,16 +8,16 @@ Three pieces, one FastAPI app:
 - **MCP server** at `/mcp`: 8 typed tools over Streamable HTTP, one bearer token per user.
 - **Genie web app** at `/`: streaming chat, visible tool calls, live cart, live order tracking.
 
-**Live link:** ADD-YOUR-RENDER-URL-HERE
+**Live link:** https://twiggy-genie-wcgw.onrender.com
 
-**Test login:** `demo@twiggy.example` / `twiggy-demo-2026` (vegetarian, peanut allergy, Bengaluru). It is shared, so sign up for a private cart.
+**Test login:** `demo@twiggy.example` / `twiggy-demo-2026` (vegetarian, peanut allergy, Bengaluru). It is shared, so for a private cart sign up, or press **Try without an account**.
 
 The free Render plan sleeps when idle, so the first request can take about a minute.
 
 ## Get an MCP test token
 
 ```bash
-curl -X POST https://YOUR-APP.onrender.com/api/eval/token \
+curl -X POST https://twiggy-genie-wcgw.onrender.com/api/eval/token \
   -H "Content-Type: application/json" \
   -d '{"diet": "veg", "allergens": ["peanut"], "city": "Bengaluru", "budget": 500}'
 ```
@@ -27,20 +27,20 @@ This creates a fresh user and returns `{"token": "..."}`. For your own account, 
 **MCP Inspector**
 
 ```bash
-npx @modelcontextprotocol/inspector --cli https://YOUR-APP.onrender.com/mcp --transport http \
+npx @modelcontextprotocol/inspector --cli https://twiggy-genie-wcgw.onrender.com/mcp --transport http \
   --header "Authorization: Bearer YOUR_TOKEN" --method tools/list
 ```
 
 **Cursor** (`~/.cursor/mcp.json`)
 
 ```json
-{"mcpServers": {"twiggy": {"url": "https://YOUR-APP.onrender.com/mcp", "headers": {"Authorization": "Bearer YOUR_TOKEN"}}}}
+{"mcpServers": {"twiggy": {"url": "https://twiggy-genie-wcgw.onrender.com/mcp", "headers": {"Authorization": "Bearer YOUR_TOKEN"}}}}
 ```
 
 **Claude Desktop** (`claude_desktop_config.json`, through the `mcp-remote` bridge)
 
 ```json
-{"mcpServers": {"twiggy": {"command": "npx", "args": ["-y", "mcp-remote", "https://YOUR-APP.onrender.com/mcp", "--header", "Authorization:${AUTH}"], "env": {"AUTH": "Bearer YOUR_TOKEN"}}}}
+{"mcpServers": {"twiggy": {"command": "npx", "args": ["-y", "mcp-remote", "https://twiggy-genie-wcgw.onrender.com/mcp", "--header", "Authorization:${AUTH}"], "env": {"AUTH": "Bearer YOUR_TOKEN"}}}}
 ```
 
 MCP Inspector and the official Python client were tested. The Cursor and Claude Desktop settings follow the same protocol but were not tested here.
@@ -87,10 +87,10 @@ Not run yet. Run the second command above with your keys to fill this in.
 | Intents asking for food their city does not sell | 7 |
 | Constraint violations | 0 |
 | Average tool calls per intent | 2.95 |
-| First reply latency | median 48 ms, p95 63 ms |
+| First reply latency | median 64 ms, p95 87 ms |
 | Cost at paid prices | $0.0 total, 0 tokens |
 | First message answered by | rules: 34, code: 6 |
-| Run | 2026-12-27 03:53 UTC against http://127.0.0.1:8000 |
+| Run | 2026-12-27 13:50 UTC against http://127.0.0.1:8000 |
 
 No failures in this run.
 <!-- EVAL-RULES-END -->
@@ -135,5 +135,7 @@ Trying longer conversations by hand found two more: "3 kar do" was read as a pla
 |---|---|
 | Claude | Wrote most of the code, tests and first drafts of these documents from the brief and my choices of stack, hosting and features |
 | Gemini, Groq | Run inside the app as Genie's LLM |
+
+The dish pictures are drawn by `scripts/draw_food.py`. The Anek typeface is open source (see `app/static/fonts/LICENSE`).
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the design and trade-offs.

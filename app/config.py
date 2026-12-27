@@ -35,7 +35,7 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
 LLM_CHAIN = os.getenv(
     "LLM_CHAIN",
-    "gemini:gemini-3.8-flash,gemini:gemini-3.5-flash-lite,"
+    "gemini:gemini-3.5-flash-lite,gemini:gemini-3.8-flash,"
     "groq:openai/gpt-oss-120b,groq:openai/gpt-oss-20b",
 )
 
