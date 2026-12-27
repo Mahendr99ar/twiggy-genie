@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e9eee9">
+<title>Group order on Twiggy</title>
+<link rel="icon" href="/static/icon.svg">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar"><p class="brand"><img src="/static/icon.svg" alt="" width="30" height="30">Twiggy Genie</p></header>
+<main class="group">
+  <h1 id="title">Opening the group order</h1>
+  <p id="intro" class="lead"></p>
+  <div id="group-body" class="group-body" hidden>
+    <section>
+      <form id="friend" class="stack">
+        <label class="name">Your name <input name="name" maxlength="30" required></label>
+        <fieldset><legend>I am allergic to</legend><div class="choices allergens"></div></fieldset>
+      </form>
+      <div id="menu-grid" class="dishes"></div>
+    </section>
+    <section class="card"><h2>Shared cart</h2><div id="cart"></div></section>
+  </div>
+</main>
+<p id="toast" class="toast" role="status"></p>
+<script src="/static/shared.js"></script>
+<script src="/static/group.js"></script>
+</body>
+</html>

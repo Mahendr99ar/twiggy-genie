@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e9eee9">
+<meta name="description" content="Order food by asking. Genie checks your diet, allergies and budget on every dish.">
+<title>Twiggy Genie</title>
+<link rel="icon" href="/static/icon.svg">
+<link rel="preload" href="/static/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div id="welcome" class="welcome" hidden>
+  <header class="topbar">
+    <p class="brand"><img src="/static/icon.svg" alt="" width="30" height="30">Twiggy Genie</p>
+    <button class="quiet" data-auth="login">Log in</button>
+  </header>
+  <main class="hero">
+    <section class="pitch">
+      <h1>Ask for dinner. Get a dish that fits you.</h1>
+      <p class="lead">Genie knows your diet, allergies and budget. It checks every dish, shows you the cart, and orders only when you say yes.</p>
+      <div class="row">
+        <button class="primary large" data-auth="signup">Create account</button>
+        <button class="large" id="guest">Try without an account</button>
+      </div>
+      <p class="error" id="guest-error" role="alert"></p>
+      <p class="aside">Also works inside Claude, Cursor and other assistants that support MCP.</p>
+    </section>
+    <section class="demo" aria-label="Try the filters">
+      <p class="demo-title">Tap what matters to you</p>
+      <div id="demo-filters" class="choices"></div>
+      <div id="demo-table" class="table"></div>
+      <p id="demo-count" class="demo-count" role="status"></p>
+    </section>
+  </main>
+</div>
+
+<div id="app" class="app" hidden>
+  <header class="topbar">
+    <p class="brand"><img src="/static/icon.svg" alt="" width="30" height="30">Twiggy Genie</p>
+    <nav>
+      <button class="quiet wide-only" data-do="connect">Connect an assistant</button>
+      <button class="quiet wide-only" data-do="new-chat">New chat</button>
+      <button id="account" popovertarget="menu">Account</button>
+    </nav>
+    <div id="menu" popover>
+      <button data-do="profile">Profile and diet</button>
+      <button data-do="connect">Connect an assistant</button>
+      <button data-do="new-chat">New chat</button>
+      <button data-do="logout">Log out</button>
+    </div>
+  </header>
+
+  <main class="chat" aria-label="Chat with Genie">
+    <div id="messages" class="messages" aria-live="polite"></div>
+    <form id="chat-form" class="composer">
+      <button type="button" id="mic" class="icon" aria-pressed="false" aria-label="Speak your order">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>
+      </button>
+      <input id="chat-input" aria-label="Message to Genie" placeholder="What do you feel like eating?" maxlength="1000" autocomplete="off" enterkeyhint="send">
+      <button class="primary icon" id="send" aria-label="Send">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+      </button>
+    </form>
+    <div class="voice">
+      <label><input type="checkbox" id="speak-replies"> Read replies aloud</label>
+      <label>Speak in <select id="voice-language"><option value="en-IN">English</option><option value="hi-IN">Hindi</option></select></label>
+    </div>
+  </main>
+
+  <aside id="side" aria-label="Cart and order">
+    <button type="button" id="close-side" class="quiet narrow-only">Back to chat</button>
+    <section id="order" class="card order" hidden></section>
+    <section class="card"><h2>Your cart</h2><div id="cart"></div></section>
+  </aside>
+  <button type="button" id="cart-bar" class="cart-bar primary" hidden></button>
+</div>
+
+<dialog id="auth-dialog">
+  <form id="auth-form">
+    <h2 id="auth-title">Create your account</h2>
+    <label class="signup-only">Name <input name="name" autocomplete="name" maxlength="80"></label>
+    <label>Email <input name="email" type="email" autocomplete="email" required></label>
+    <label>Password <input name="password" type="password" minlength="8" required></label>
+    <div id="signup-profile" class="signup-only stack"></div>
+    <p class="error" role="alert"></p>
+    <button class="primary large" id="auth-submit">Create account</button>
+    <div class="row spread">
+      <button type="button" class="link" id="auth-switch">I already have an account</button>
+      <button type="button" class="link" data-close>Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="profile-dialog">
+  <form id="profile-form">
+    <h2>Profile and diet</h2>
+    <p>Genie checks every dish against this.</p>
+    <div id="edit-profile" class="stack"></div>
+    <p class="error" role="alert"></p>
+    <div class="row end">
+      <button type="button" data-close>Cancel</button>
+      <button class="primary">Save profile</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="connect-dialog">
+  <div class="stack">
+    <h2>Connect an assistant</h2>
+    <p>Order from Cursor, MCP Inspector, Claude Desktop or any other MCP client. The token acts as you, so keep it private.</p>
+    <label>Server address <input id="mcp-url" readonly></label>
+    <label>Your token <textarea id="mcp-token" readonly rows="3"></textarea></label>
+    <label>Settings for Cursor <textarea id="mcp-config" readonly rows="8"></textarea></label>
+    <p id="connect-status" role="status"></p>
+    <div class="row end">
+      <button type="button" class="link" id="revoke">Cancel all old tokens</button>
+      <button type="button" id="copy-config">Copy settings</button>
+      <button type="button" class="primary" data-close>Done</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="group-dialog">
+  <div class="stack">
+    <h2>Order with friends</h2>
+    <p>Anyone with this link can add dishes from this restaurant to your cart. Only you can place the order.</p>
+    <label>Link, open for 3 hours <input id="group-link" readonly></label>
+    <p id="group-status" role="status"></p>
+    <div class="row end">
+      <button type="button" id="copy-group">Copy link</button>
+      <button type="button" class="primary" data-close>Done</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="replace-dialog">
+  <div class="stack">
+    <h2>Start a new cart?</h2>
+    <p id="replace-text"></p>
+    <div class="row end">
+      <button type="button" data-close>Keep my cart</button>
+      <button type="button" class="primary" id="replace-yes">Start a new cart</button>
+    </div>
+  </div>
+</dialog>
+
+<p id="toast" class="toast" role="status"></p>
+
+<template id="profile-fields">
+  <fieldset><legend>I eat</legend>
+    <div class="choices">
+      <label><input type="radio" name="diet" value="nonveg" checked><span>Everything</span></label>
+      <label><input type="radio" name="diet" value="eggetarian"><span>Vegetarian and egg</span></label>
+      <label><input type="radio" name="diet" value="veg"><span>Vegetarian</span></label>
+      <label><input type="radio" name="diet" value="jain"><span>Jain</span></label>
+    </div>
+  </fieldset>
+  <fieldset><legend>I am allergic to</legend><div class="choices allergens"></div></fieldset>
+  <div class="pair">
+    <label>City <select name="city"><option>Bengaluru</option><option>Mumbai</option><option>Delhi</option><option>Hyderabad</option><option>Chennai</option><option>Pune</option></select></label>
+    <label>Usual budget, in rupees <input name="budget" type="number" min="1" max="100000" value="500" required></label>
+  </div>
+  <label>Delivery address <input name="address" required minlength="3" maxlength="300" autocomplete="street-address"></label>
+  <button type="button" class="link locate">Use my location for better delivery times</button>
+  <input type="hidden" name="lat"><input type="hidden" name="lng">
+</template>
+
+<script src="/static/shared.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
