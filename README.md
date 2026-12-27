@@ -1,18 +1,39 @@
 # Twiggy Genie
 
-Order food from any AI assistant over MCP, or from Twiggy's own web chat. Say "something spicy under ₹300 in 30 minutes, no peanuts, I'm vegetarian" and Genie finds it, shows the cart, and orders only after you say yes.
+[![tests](https://github.com/Mahendr99ar/twiggy-genie/actions/workflows/tests.yml/badge.svg)](https://github.com/Mahendr99ar/twiggy-genie/actions/workflows/tests.yml)
 
-Three pieces, one FastAPI app:
+Order food by asking, in Twiggy's own chat or from any AI assistant that supports MCP. Say "something spicy under ₹300 in 30 minutes, no peanuts, I'm vegetarian". Genie finds a dish, shows the cart, and orders only after you say yes.
 
-- **Commerce API**: restaurants, menus, carts, orders and an order simulator (`/docs` lists the endpoints).
-- **MCP server** at `/mcp`: 8 typed tools over Streamable HTTP, one bearer token per user.
-- **Genie web app** at `/`: streaming chat, visible tool calls, live cart, live order tracking.
+**Live app:** https://twiggy-genie-wcgw.onrender.com
 
-**Live link:** https://twiggy-genie-wcgw.onrender.com
+| To try | Do this |
+|---|---|
+| Fastest | Press **Try without an account** for a private guest cart |
+| Test login | `demo@twiggy.example` / `twiggy-demo-2026` (vegetarian, peanut allergy, Bengaluru; shared by everyone) |
+| MCP | Get a token with the command below and connect to `https://twiggy-genie-wcgw.onrender.com/mcp` |
 
-**Test login:** `demo@twiggy.example` / `twiggy-demo-2026` (vegetarian, peanut allergy, Bengaluru). It is shared, so for a private cart sign up, or press **Try without an account**.
+The app runs on a free Render plan. If it has gone to sleep, the first request can fail or take up to a minute. Try again after that.
 
-The free Render plan sleeps when idle, so the first request can take about a minute.
+## What it does
+
+- **Commerce API**: 120 restaurants, 3,000 dishes, carts, orders and an order simulator. `/docs` lists the endpoints.
+- **MCP server** at `/mcp`: 8 typed tools over Streamable HTTP, with one bearer token per user.
+- **Genie web app** at `/`: streaming chat, visible tool calls, dish cards, a live cart and live order tracking.
+
+Genie calls the same MCP server over HTTP with the user's own token, so the web chat and outside assistants follow the same rules.
+
+## Safety rules live in code
+
+| Rule | How it is enforced |
+|---|---|
+| Allergens and diet | Checked when a dish is added, previewed and ordered. Requests can make the rules stricter, never looser |
+| No order without a yes | `place_order` needs an id that only `preview_order` creates. It belongs to one user and one exact cart, lasts 10 minutes and works once |
+| The LLM cannot order | It is never given `place_order`. Code calls it after a clear yes |
+| Above ₹2,000 | The first confirmation is refused and a second one is required |
+| Limits said in chat | "Under 300" and "no peanuts" are read by code and added to every tool call |
+| Injected restaurant text | MCP tools never return descriptions, and no tool accepts an address |
+
+[ARCHITECTURE.md](ARCHITECTURE.md) has the diagram, data model and trade-offs.
 
 ## Get an MCP test token
 
@@ -23,6 +44,8 @@ curl -X POST https://twiggy-genie-wcgw.onrender.com/api/eval/token \
 ```
 
 This creates a fresh user and returns `{"token": "..."}`. For your own account, log in and open **Connect an assistant**.
+
+Tools: `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, `cancel_order`.
 
 **MCP Inspector**
 
@@ -43,7 +66,7 @@ npx @modelcontextprotocol/inspector --cli https://twiggy-genie-wcgw.onrender.com
 {"mcpServers": {"twiggy": {"command": "npx", "args": ["-y", "mcp-remote", "https://twiggy-genie-wcgw.onrender.com/mcp", "--header", "Authorization:${AUTH}"], "env": {"AUTH": "Bearer YOUR_TOKEN"}}}}
 ```
 
-MCP Inspector and the official Python client were tested. The Cursor and Claude Desktop settings follow the same protocol but were not tested here.
+The server was tested with MCP Inspector and the official Python client. The Cursor and Claude Desktop settings were not tested.
 
 ## Run it locally
 
@@ -57,22 +80,24 @@ cp .env.example .env             # Windows: copy .env.example .env
 uvicorn app.main:app --port 8000
 ```
 
-Open http://localhost:8000. With no settings it uses a local SQLite file and the backup agent. Add `GEMINI_API_KEY` or `GROQ_API_KEY` to `.env` to use an LLM.
+Open http://localhost:8000. Without any settings it uses a local SQLite file and the backup agent. Add `GEMINI_API_KEY` or `GROQ_API_KEY` to `.env` to use an LLM. [.env.example](.env.example) explains every setting.
 
 ```bash
-python -m pytest -q              # tests, no keys needed
+python -m pytest -q              # 65 tests, no keys needed
 ```
+
+To deploy, create a Render Blueprint from this repo ([render.yaml](render.yaml)) and set `DATABASE_URL` (Neon Postgres), `GEMINI_API_KEY` and `GROQ_API_KEY`.
 
 ## Evals
 
-`evals/run_evals.py` runs all 40 sample intents over HTTP with a fresh user each, then checks the real cart and orders against the raw dataset. It does not reuse the app's guardrail code, so a bug there cannot hide itself.
+`evals/run_evals.py` runs the sample intents over HTTP with a fresh user each, then checks the real cart and orders against the raw dataset. It does not reuse the app's guardrail code, so a bug there cannot hide itself.
 
 ```bash
-python -m evals.run_evals --engine rules --write-readme            # backup agent
-python -m evals.run_evals --delay 8 --write-readme                 # LLM; the delay respects free limits
+python -m evals.run_evals --limit 25 --delay 8 --write-readme      # LLM; the delay respects free limits
+python -m evals.run_evals --engine rules --write-readme            # backup agent, no keys needed
 ```
 
-### With the LLM (Gemini, then Groq)
+### With the LLM, on the live link
 
 <!-- EVAL-AUTO-START -->
 | Measure | Result |
@@ -91,6 +116,13 @@ Failures:
 
 - Intent 20 (a dessert under 150): did not say the food is unavailable in this city
 <!-- EVAL-AUTO-END -->
+
+**About intent 20.** The transcript shows that Genie did say desserts were unavailable, but in Hinglish, and the check only knows English words. The score is left as it was measured. The transcript also shows two real faults, which are not fixed yet:
+
+- Genie answered an English message in Hinglish.
+- It suggested Pav Bhaji, but "the first one" added Pani Puri. The preview shows the dish before anything is ordered.
+
+Transcripts: [LLM run](evals/results-auto.json), [backup agent run](evals/results-rules.json).
 
 ### Backup agent only (no LLM)
 
@@ -111,19 +143,20 @@ No failures in this run.
 
 ### What these numbers mean
 
-- The backup agent is tuned on these same intents, so its score shows that the whole flow works. It does not show how well it handles new wording.
-- Seven intents ask for food their city does not sell, such as biryani in Pune. There, success means saying so and offering something safe.
+- The LLM run covers the first 25 of the 40 sample intents.
+- The backup agent is tuned on these same intents. Its score shows that the whole flow works, not how well it handles new wording.
+- Some intents ask for food their city does not sell, such as biryani in Pune. There, success means saying so and offering something safe.
 - "Spice House 7" (intent 6) is not in the dataset, so the right answer is to say that.
 
 ### Failures that changed the code
 
-The first full run passed 34 of 40.
+The first full run, with the backup agent, passed 34 of 40.
 
 1. **"10 paneer biryanis" in Pune.** Genie said "nothing safe matches", which hid the real reason: no open restaurant there sells it. Search now reports what exists before other filters, and Genie remembers the quantity when it offers alternatives.
 2. **The second confirmation was lost.** The MCP SDK adds text in front of our JSON error, so Genie could not read the new confirmation id for orders above ₹2,000. The order was refused safely but could never be completed.
 3. **"Chicken biryani" returned a chicken roll** from a place named "Biryani Express". Dish words must now match the dish or its cuisine.
 
-Trying longer conversations by hand found two more: "3 kar do" was read as a plain yes, and a yes to a later question could place an older preview. Both have tests now.
+Longer conversations by hand found two more: "3 kar do" was read as a plain yes, and a yes to a later question could place an older preview. Both are fixed and have tests.
 
 ## Feature status
 
@@ -137,19 +170,29 @@ Trying longer conversations by hand found two more: "3 kar do" was read as a pla
 | M6 Evals | Done. 24 of 25 with the LLM on the live link, 40 of 40 with the backup agent |
 | G1 Streaming and tool trace | Done |
 | G2 Preference memory | Done ("my usual") |
-| G3 Live tracking | Done (Server-Sent Events) |
+| G3 Live order tracking | Done (Server-Sent Events) |
 | Bonus: voice | Done in browsers with speech recognition, such as Chrome and Edge |
 | Bonus: Hinglish | Done |
 | Bonus: group orders | Done, by shared link |
 | Bonus: time of day | Done. Weather is not used |
 
+## Tech stack
+
+Python, FastAPI, SQLAlchemy, Postgres on Neon, the official MCP Python SDK, Gemini with Groq as backup, plain HTML, CSS and JavaScript, Render.
+
+If every LLM is unavailable, simple rules make the same tool calls, so the app keeps working. The line above each reply names the engine that answered.
+
+## Next steps
+
+- Save the options in the order Genie names them, so "the first one" is always right.
+- OAuth, so assistants can connect without pasting a token.
+- Database migrations, and evals on wording the app was not tuned on.
+
 ## AI usage log
 
 | Tool | Used for |
 |---|---|
-| Claude | Wrote most of the code, tests and first drafts of these documents from the brief and my choices of stack, hosting and features |
+| Claude | Wrote most of the code, tests and first drafts of these documents, from the brief and my choices of stack, hosting, design and features |
 | Gemini, Groq | Run inside the app as Genie's LLM |
 
-The dish pictures are drawn by `scripts/draw_food.py`. The Anek typeface is open source (see `app/static/fonts/LICENSE`).
-
-See [ARCHITECTURE.md](ARCHITECTURE.md) for the design and trade-offs.
+The dish pictures are drawn by `scripts/draw_food.py`. The Anek typeface is open source ([license](app/static/fonts/LICENSE)).
