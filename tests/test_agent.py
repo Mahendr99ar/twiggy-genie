@@ -150,6 +150,37 @@ def test_llm_loop_orders_only_after_yes(chat, fake):
     assert len(orders(c)) == 1 and len(fake.requests) == 2  # the yes used no LLM call
 
 
+def test_the_first_one_is_the_dish_the_llm_named_first(chat, fake):
+    """Found in the live evals: Genie said Pav Bhaji, and 'the first one' added Pani Puri."""
+    fake.script = [call(("search_restaurants", {"query": "", "cuisine": "Street Food", "max_price": 150})),
+                   say("No desserts here. How about Pav Bhaji for ₹136 from Spice Point, or Pani Puri for ₹136?")]
+    c = chat("auto", diet="veg", allergens=["tree_nut"], city="Mumbai")
+    c.say("2 desserts under 300")
+    cart = c.say("the first one")["preview"]
+    assert [(i["name"].split(" (")[0], i["quantity"]) for i in cart["items"]] == [("Pav Bhaji", 2)]
+    assert cart["restaurant_name"] == "Spice Point 50" and len(fake.requests) == 2  # the pick used no LLM call
+
+
+def test_a_pick_after_the_offer_is_gone_does_not_add_silently(chat, fake):
+    fake.script = [call(("search_restaurants", {"query": "dosa"})), say("Masala Dosa or Mysore Masala Dosa?"),
+                   call(("add_to_cart", {"dish_id": "D0001"})), say("Added."), say("Which one do you mean?")]
+    c = chat("auto")
+    c.say("tell me about dosa")
+    c.say("add the mysore dosa")
+    before = c.get("/api/cart")["items"]
+    c.say("the second one")
+    assert c.get("/api/cart")["items"] == before
+
+
+def test_reply_language_follows_the_message(chat, fake):
+    fake.script = [say("ok"), say("theek")]
+    c = chat("auto")
+    c.say("tell me about dosa")
+    c.say("dosa ke baare mein batao bhai")
+    prompts = [r["messages"][0]["content"] for r in fake.requests]
+    assert '"reply_language": "English"' in prompts[0] and '"reply_language": "Hinglish"' in prompts[1]
+
+
 def test_llm_cannot_skip_the_confirmation_or_the_limits(chat, fake):
     fake.script = [call(("place_order", {"confirmation_id": "x"})),
                    call(("add_to_cart", {"dish_id": "D0001"})),  # forgets the preview and the ₹300 limit

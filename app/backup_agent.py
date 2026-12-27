@@ -16,7 +16,7 @@ async def run(turn, usual: list[dict]) -> None:
     elif p.action == "usual":
         await _usual(turn, usual)
     elif p.pick is not None and turn.state.get("options"):
-        await _pick(turn)
+        await pick(turn)
     else:
         await _order(turn)
 
@@ -107,7 +107,8 @@ async def _usual(turn, usual: list[dict]) -> None:
         turn.say(f"Your usual: {choice['name']} from {choice['restaurant_name']}.")
 
 
-async def _pick(turn) -> None:
+async def pick(turn) -> None:
+    """Add the option the user chose by number. agent.py uses this too, with or without an LLM."""
     options = turn.state["options"]
     if not 1 <= turn.parsed.pick <= len(options):
         turn.say(f"I showed {len(options)} options. Which number would you like?")

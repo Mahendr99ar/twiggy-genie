@@ -68,6 +68,7 @@ The id is spent with `UPDATE ... WHERE used_at IS NULL`, in the same transaction
 2. **Any usable detail means act**: a dish, cuisine, taste, price, time, diet or meal. A wrong guess is cheap, because the user sees a preview first.
 3. **The LLM decides the rest**, with a prompt rule to ask at most one question.
 4. **Code finishes the turn.** Any cart change ends with a preview, even if the LLM forgot.
+5. **Code handles "the first one".** The options are saved in the order the reply names them, so the choice always matches what the user read.
 
 ## Guardrails
 

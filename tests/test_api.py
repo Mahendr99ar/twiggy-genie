@@ -103,6 +103,16 @@ def test_not_a_yes(text):
     assert not nlu.is_yes(text)
 
 
+def test_options_follow_the_reply():
+    def dish(name, price, restaurant):
+        return {"name": name, "price": price, "restaurant": restaurant}
+    a, b, c = dish("Masala Dosa", 272, "Dosa Co 25"), dish("Mysore Masala Dosa (Large)", 341, "Chaat Hub 1"), \
+        dish("Masala Dosa (Regular)", 409, "Sweet Corner 85")
+    text = "Try Mysore Masala Dosa (₹341) from Chaat Hub 1, or Masala Dosa for ₹409 from Sweet Corner."
+    assert nlu.dishes_in_order_named(text, [a, b, c]) == [b, c]
+    assert nlu.dishes_in_order_named("Nothing found.", [a, b]) == [] == nlu.dishes_in_order_named("x", [])
+
+
 def test_limits_read_from_text(server):
     p = nlu.parse("order something spicy under ₹300 that arrives in 30 minutes, no peanuts, I'm vegetarian")
     assert (p.max_total, p.max_eta, p.min_spice, p.avoid, p.diet) == (300, 30, 3, ["peanut"], "veg")

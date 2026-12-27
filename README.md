@@ -83,7 +83,7 @@ uvicorn app.main:app --port 8000
 Open http://localhost:8000. Without any settings it uses a local SQLite file and the backup agent. Add `GEMINI_API_KEY` or `GROQ_API_KEY` to `.env` to use an LLM. [.env.example](.env.example) explains every setting.
 
 ```bash
-python -m pytest -q              # 65 tests, no keys needed
+python -m pytest -q              # 69 tests, no keys needed
 ```
 
 To deploy, create a Render Blueprint from this repo ([render.yaml](render.yaml)) and set `DATABASE_URL` (Neon Postgres), `GEMINI_API_KEY` and `GROQ_API_KEY`.
@@ -117,10 +117,11 @@ Failures:
 - Intent 20 (a dessert under 150): did not say the food is unavailable in this city
 <!-- EVAL-AUTO-END -->
 
-**About intent 20.** The transcript shows that Genie did say desserts were unavailable, but in Hinglish, and the check only knows English words. The score is left as it was measured. The transcript also shows two real faults, which are not fixed yet:
+**About intent 20.** In the first live run it was marked as a failure (24 of 25), and reading the transcript changed three things:
 
-- Genie answered an English message in Hinglish.
-- It suggested Pav Bhaji, but "the first one" added Pani Puri. The preview shows the dish before anything is ordered.
+- **The check was wrong.** Genie did say desserts were unavailable, but in Hinglish, and the check only knew English words. It now knows both.
+- **"The first one" added the wrong dish.** Genie suggested Pav Bhaji, but the app picked Pani Puri from its own list. Options are now saved in the order the reply names them, and code handles the choice. The preview had already shown the dish before any order.
+- **Genie answered English in Hinglish.** Code now tells the LLM which language to reply in.
 
 Transcripts: [LLM run](evals/results-auto.json), [backup agent run](evals/results-rules.json).
 
@@ -167,7 +168,7 @@ Longer conversations by hand found two more: "3 kar do" was read as a plain yes,
 | M3 MCP server | Done, checked with MCP Inspector and the Python client |
 | M4 Genie agent | Done |
 | M5 Guardrails in code | Done |
-| M6 Evals | Done. 24 of 25 with the LLM on the live link, 40 of 40 with the backup agent |
+| M6 Evals | Done, with the LLM on the live link and with the backup agent. See the tables above |
 | G1 Streaming and tool trace | Done |
 | G2 Preference memory | Done ("my usual") |
 | G3 Live order tracking | Done (Server-Sent Events) |
@@ -184,7 +185,6 @@ If every LLM is unavailable, simple rules make the same tool calls, so the app k
 
 ## Next steps
 
-- Save the options in the order Genie names them, so "the first one" is always right.
 - OAuth, so assistants can connect without pasting a token.
 - Database migrations, and evals on wording the app was not tuned on.
 

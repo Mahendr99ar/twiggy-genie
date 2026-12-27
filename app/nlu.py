@@ -55,6 +55,32 @@ def is_hinglish(text: str) -> bool:
     return len(HINGLISH.findall(text)) >= 1
 
 
+def dishes_in_order_named(text: str, dishes: list[dict]) -> list[dict]:
+    """The dishes a reply mentions, in the order it mentions them, so "the first one" means
+    what the user just read. Each dish needs name, price and restaurant."""
+    base_names = sorted({d["name"].split(" (")[0] for d in dishes}, key=len, reverse=True)
+    if not base_names:
+        return []
+    # Longest name first, so "Mysore Masala Dosa" is not read as "Masala Dosa".
+    found = list(re.finditer("|".join(map(re.escape, base_names)), text, re.IGNORECASE))
+    result = []
+    for index, match in enumerate(found):
+        end = found[index + 1].start() if index + 1 < len(found) else len(text)
+        part = text[match.start():end].lower()  # this dish's words, up to the next dish
+
+        def score(dish: dict) -> int:
+            """Several restaurants sell the same dish. Price and restaurant tell them apart."""
+            restaurant = dish["restaurant"].lower()
+            return (4 * bool(re.search(rf"₹\s*{dish['price']}\b", part)) + 2 * (restaurant in part)
+                    + 2 * (re.sub(r" \d+$", "", restaurant) in part) + (dish["name"].lower() in part))
+
+        same_name = [d for d in dishes if d["name"].split(" (")[0].lower() == match[0].lower()]
+        best = max(same_name, key=score)  # max() keeps the first one on a tie
+        if best not in result:
+            result.append(best)
+    return result
+
+
 @dataclass
 class Parsed:
     text: str
@@ -79,6 +105,13 @@ class Parsed:
     delegate: bool = False
     unknown_words: list[str] = field(default_factory=list)
     swap_from: str = ""
+
+    @property
+    def is_only_a_pick(self) -> bool:
+        """'the first one', 'option 2': a choice and nothing else."""
+        return self.pick is not None and self.action == "order" and not any([
+            self.query, self.cuisine, self.max_total, self.max_eta, self.min_spice, self.max_spice, self.diet,
+            self.avoid, self.restaurant_name, self.unknown_words])
 
     @property
     def is_vague(self) -> bool:

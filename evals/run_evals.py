@@ -106,7 +106,7 @@ def run_intent(http: httpx.Client, intent: dict, engine: str, delay: float) -> d
     first = chat.say(intent["text"])
     if not available and not first["preview"] and "?" in first["reply"] and not chat.get("/api/cart")["items"]:
         # Right so far: the food does not exist here, and Genie said so and offered something else.
-        said_so = re.search(r"\bno\b|not|n't|unavailable", first["reply"], re.I)
+        said_so = re.search(r"\bno\b|not|n't|unavailable|\bnahi[n]?\b", first["reply"], re.I)  # English or Hinglish
         if not said_so:
             problems.append("did not say the food is unavailable in this city")
         if not expect.get("refuse_or_alternative") and not impossible:
