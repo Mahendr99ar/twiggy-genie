@@ -75,7 +75,21 @@ python -m evals.run_evals --delay 8 --write-readme                 # LLM; the de
 ### With the LLM (Gemini, then Groq)
 
 <!-- EVAL-AUTO-START -->
-Not run yet. Run the second command above with your keys to fill this in.
+| Measure | Result |
+|---|---|
+| Task success | 24 of 25 (96%) |
+| Intents asking for food their city does not sell | 4 |
+| Constraint violations | 0 |
+| Average tool calls per intent | 3.32 |
+| First reply latency | median 3971 ms, p95 10244 ms |
+| Cost at paid prices | $0.03912 total, 115535 tokens |
+| First message answered by | gemini-3.5-flash-lite: 21, code: 4 |
+| Intents retried after a dropped connection | 0 |
+| Run | 2026-12-27 16:05 UTC against https://twiggy-genie-wcgw.onrender.com |
+
+Failures:
+
+- Intent 20 (a dessert under 150): did not say the food is unavailable in this city
 <!-- EVAL-AUTO-END -->
 
 ### Backup agent only (no LLM)
@@ -120,7 +134,7 @@ Trying longer conversations by hand found two more: "3 kar do" was read as a pla
 | M3 MCP server | Done, checked with MCP Inspector and the Python client |
 | M4 Genie agent | Done |
 | M5 Guardrails in code | Done |
-| M6 Evals | Done for the backup agent. See above for the LLM run |
+| M6 Evals | Done. 24 of 25 with the LLM on the live link, 40 of 40 with the backup agent |
 | G1 Streaming and tool trace | Done |
 | G2 Preference memory | Done ("my usual") |
 | G3 Live tracking | Done (Server-Sent Events) |

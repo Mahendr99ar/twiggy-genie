@@ -55,6 +55,8 @@ class Chat:
                     turn["tools"].append(event["name"])
                 elif event["type"] == "done":
                     turn.update({k: event[k] for k in ("engine", "ms", "cost_usd", "usage")})
+        if "engine" not in turn:  # the stream was cut before the final "done" event
+            raise httpx.RemoteProtocolError("the reply was cut off")
         self.turns.append(turn)
         return turn
 
@@ -155,6 +157,34 @@ def run_intent(http: httpx.Client, intent: dict, engine: str, delay: float) -> d
             "violations": broken, "turns": chat.turns}
 
 
+def wait_until_awake(http: httpx.Client) -> None:
+    """A free Render service needs up to a minute to wake, and drops requests while it redeploys."""
+    for _ in range(24):
+        try:
+            if http.get("/healthz").status_code == 200:
+                return
+        except httpx.HTTPError:
+            pass
+        print("Waiting for the server...", flush=True)
+        time.sleep(5)
+    raise SystemExit("The server did not answer within 2 minutes.")
+
+
+def run_with_retry(http: httpx.Client, intent: dict, engine: str, delay: float) -> dict:
+    """One retry, with a fresh user, if the CONNECTION fails. A wrong answer is never retried.
+    Retries are counted in the results."""
+    for attempt in (0, 1):
+        try:
+            return {**run_intent(http, intent, engine, delay), "retries": attempt}
+        except httpx.HTTPError as error:
+            print(f"     {intent['id']:>2} connection problem: {error!r}", flush=True)
+            wait_until_awake(http)
+    lost = {"user": intent["text"], "reply": "", "preview": None, "tools": [], "engine": "no reply", "ms": 0,
+            "cost_usd": 0, "usage": {}}
+    return {"id": intent["id"], "text": intent["text"], "available_in_city": is_available(intent), "ok": False,
+            "problems": ["no reply from the server, twice"], "violations": [], "turns": [lost], "retries": 1}
+
+
 def summarise(results: list[dict], base_url: str) -> tuple[dict, str]:
     turns = [t for r in results for t in r["turns"]]
     firsts = [r["turns"][0] for r in results]
@@ -171,7 +201,7 @@ def summarise(results: list[dict], base_url: str) -> tuple[dict, str]:
         "latency_ms_median": round(statistics.median(latency)),
         "latency_ms_p95": latency[min(len(latency) - 1, int(len(latency) * 0.95))],
         "tokens": sum(sum(t["usage"].values()) for t in turns), "cost_usd": round(sum(t["cost_usd"] for t in turns), 5),
-        "first_message_answered_by": engines,
+        "first_message_answered_by": engines, "connection_retries": sum(r["retries"] for r in results),
     }
     s = summary
     answered = ", ".join(f"{name}: {count}" for name, count in engines.items())
@@ -184,6 +214,7 @@ def summarise(results: list[dict], base_url: str) -> tuple[dict, str]:
         f"| First reply latency | median {s['latency_ms_median']} ms, p95 {s['latency_ms_p95']} ms |",
         f"| Cost at paid prices | ${s['cost_usd']} total, {s['tokens']} tokens |",
         f"| First message answered by | {answered} |",
+        f"| Intents retried after a dropped connection | {s['connection_retries']} |",
         f"| Run | {s['date']} against {base_url} |"])
     failed = [f"- Intent {r['id']} ({r['text']}): {'; '.join(r['problems'] + r['violations'])}"
               for r in results if not r["ok"]]
@@ -202,8 +233,9 @@ def main() -> None:
 
     results = []
     with httpx.Client(base_url=args.base_url, timeout=90) as http:
+        wait_until_awake(http)
         for intent in INTENTS[:args.limit]:
-            result = run_intent(http, intent, args.engine, args.delay)
+            result = run_with_retry(http, intent, args.engine, args.delay)
             results.append(result)
             print(f"{'PASS' if result['ok'] else 'FAIL'} {intent['id']:>2} [{result['turns'][0]['engine']}] "
                   f"{intent['text']}  {result['problems'] + result['violations'] or ''}", flush=True)
