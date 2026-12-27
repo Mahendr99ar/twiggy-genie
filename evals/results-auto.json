@@ -1,16 +1,16 @@
 {
  "summary": {
-  "date": "2026-12-27 16:54 UTC",
+  "date": "2026-12-27 17:06 UTC",
   "server": "https://twiggy-genie-wcgw.onrender.com",
   "intents": 25,
-  "task_success": 25,
+  "task_success": 23,
   "food_not_sold_in_city": 4,
   "constraint_violations": 0,
-  "avg_tool_calls": 3.24,
-  "latency_ms_median": 4718,
-  "latency_ms_p95": 9419,
-  "tokens": 112334,
-  "cost_usd": 0.03786,
+  "avg_tool_calls": 2.92,
+  "latency_ms_median": 3913,
+  "latency_ms_p95": 8119,
+  "tokens": 107775,
+  "cost_usd": 0.03649,
   "first_message_answered_by": {
    "gemini-3.5-flash-lite": 21,
    "code": 4
@@ -51,7 +51,7 @@
       "eta_minutes": 29,
       "budget": 500,
       "over_budget": false,
-      "confirmation_id": "conf_ntk-GAqum4W4_D-0b9NT0q0B",
+      "confirmation_id": "conf_J1YAHShEw8DdyfRvfWlFdmqE",
       "expires_in_seconds": 600,
       "delivery_address": "City centre, Bengaluru",
       "requires_second_confirmation": false,
@@ -63,22 +63,22 @@
       "preview_order"
      ],
      "engine": "gemini-3.5-flash-lite",
-     "ms": 4335,
-     "cost_usd": 0.001255,
+     "ms": 5111,
+     "cost_usd": 0.00127,
      "usage": {
       "prompt_tokens": 3418,
-      "completion_tokens": 92
+      "completion_tokens": 98
      }
     },
     {
      "user": "yes",
-     "reply": "Placed! Order ORD5F4AEBCE26 from Tadka Cafe 73, ₹272. It should reach you in about 29 minutes. I'll post updates here.",
+     "reply": "Placed! Order ORDB2EF506B8E from Tadka Cafe 73, ₹272. It should reach you in about 29 minutes. I'll post updates here.",
      "preview": null,
      "tools": [
       "place_order"
      ],
      "engine": "code",
-     "ms": 695,
+     "ms": 577,
      "cost_usd": 0.0,
      "usage": {
       "prompt_tokens": 0,
@@ -121,7 +121,7 @@
       "eta_minutes": 39,
       "budget": 500,
       "over_budget": false,
-      "confirmation_id": "conf_2_FJeSILawTi6bM_aqg45oTs",
+      "confirmation_id": "conf_G0EoEsjnIFOS337n-gdELGdm",
       "expires_in_seconds": 600,
       "delivery_address": "City centre, Mumbai",
       "requires_second_confirmation": false,
@@ -129,28 +129,26 @@
      },
      "tools": [
       "search_restaurants",
-      "search_restaurants",
-      "search_restaurants",
       "add_to_cart",
       "preview_order"
      ],
      "engine": "gemini-3.5-flash-lite",
-     "ms": 9419,
-     "cost_usd": 0.002504,
+     "ms": 5750,
+     "cost_usd": 0.001305,
      "usage": {
-      "prompt_tokens": 7179,
-      "completion_tokens": 140
+      "prompt_tokens": 3776,
+      "completion_tokens": 69
      }
     },
     {
      "user": "yes",
-     "reply": "Placed! Order ORD7FF6768E5A from Dosa Point 38, ₹270. It should reach you in about 39 minutes. I'll post updates here.",
+     "reply": "Placed! Order ORD8CF3ACF914 from Dosa Point 38, ₹270. It should reach you in about 39 minutes. I'll post updates here.",
      "preview": null,
      "tools": [
       "place_order"
      ],
      "engine": "code",
-     "ms": 552,
+     "ms": 496,
      "cost_usd": 0.0,
      "usage": {
       "prompt_tokens": 0,
@@ -170,17 +168,17 @@
    "turns": [
     {
      "user": "I want prawn curry",
-     "reply": "Prawn curry contains shellfish, which is on your allergy list. Would you like a safe alternative like Chicken Chettinad (₹320), Mutton Sukka (₹380), or Fish Curry (₹300)?",
+     "reply": "Prawn curry contains shellfish, which is on your allergy list! Would you prefer chicken curry, mutton curry, or fish curry instead?",
      "preview": null,
      "tools": [
       "search_restaurants"
      ],
      "engine": "gemini-3.5-flash-lite",
-     "ms": 3554,
-     "cost_usd": 0.001116,
+     "ms": 4018,
+     "cost_usd": 0.001059,
      "usage": {
       "prompt_tokens": 3155,
-      "completion_tokens": 68
+      "completion_tokens": 45
      }
     }
    ],
@@ -200,7 +198,7 @@
      "preview": null,
      "tools": [],
      "engine": "code",
-     "ms": 509,
+     "ms": 251,
      "cost_usd": 0.0,
      "usage": {
       "prompt_tokens": 0,
@@ -214,101 +212,42 @@
    "id": 5,
    "text": "order 10 paneer biryanis for the office",
    "available_in_city": false,
-   "ok": true,
-   "problems": [],
+   "ok": false,
+   "problems": [
+    "no cart preview",
+    "did not build the large order"
+   ],
    "violations": [],
    "turns": [
     {
      "user": "order 10 paneer biryanis for the office",
-     "reply": "Paneer biryani is unavailable. Would you like Kadai Paneer from Masala Kitchen for ₹228 instead?",
+     "reply": "No open restaurant in Pune has paneer biryani right now. Would you like to try a vegetable biryani or paneer fried rice instead?",
      "preview": null,
      "tools": [
-      "search_restaurants",
-      "search_restaurants",
       "search_restaurants"
      ],
      "engine": "gemini-3.5-flash-lite",
-     "ms": 8739,
-     "cost_usd": 0.002312,
+     "ms": 3930,
+     "cost_usd": 0.00106,
      "usage": {
-      "prompt_tokens": 6950,
-      "completion_tokens": 91
+      "prompt_tokens": 3135,
+      "completion_tokens": 48
      }
     },
     {
      "user": "the first one",
-     "reply": "Your cart from Masala Kitchen 17: 10 × Kadai Paneer (Special). Total ₹2280, about 24 minutes to City centre, Pune. ₹2280 is above the usual budget of ₹400. Orders above ₹2000 need a second confirmation. Shall I place it? Say yes to confirm.",
-     "preview": {
-      "restaurant_id": "R017",
-      "restaurant_name": "Masala Kitchen 17",
-      "items": [
-       {
-        "dish_id": "D0412",
-        "name": "Kadai Paneer (Special)",
-        "quantity": 10,
-        "unit_price": 228,
-        "line_total": 2280,
-        "veg_type": "veg",
-        "spice_level": 3,
-        "allergens": [
-         "dairy"
-        ],
-        "added_by": ""
-       }
-      ],
-      "total": 2280,
-      "eta_minutes": 24,
-      "budget": 400,
-      "over_budget": true,
-      "confirmation_id": "conf_QFGzkrC5K2_zqxmkCFfqr99X",
-      "expires_in_seconds": 600,
-      "delivery_address": "City centre, Pune",
-      "requires_second_confirmation": true,
-      "warnings": [
-       "₹2280 is above the usual budget of ₹400.",
-       "Orders above ₹2000 need a second confirmation."
-      ]
-     },
-     "tools": [
-      "add_to_cart",
-      "preview_order"
-     ],
-     "engine": "code",
-     "ms": 679,
-     "cost_usd": 0.0,
-     "usage": {
-      "prompt_tokens": 0,
-      "completion_tokens": 0
-     }
-    },
-    {
-     "user": "yes",
-     "reply": "Just checking, because this is a big one: ₹2280 is above ₹2,000 and nothing is placed yet. Say yes once more to place it.",
+     "reply": "No open restaurants have vegetable biryani right now. Would you like to try some North Indian paneer dishes or Chinese fried rice instead?",
      "preview": null,
      "tools": [
-      "place_order"
+      "search_restaurants",
+      "search_restaurants"
      ],
-     "engine": "code",
-     "ms": 367,
-     "cost_usd": 0.0,
+     "engine": "gemini-3.5-flash-lite",
+     "ms": 4844,
+     "cost_usd": 0.001633,
      "usage": {
-      "prompt_tokens": 0,
-      "completion_tokens": 0
-     }
-    },
-    {
-     "user": "yes",
-     "reply": "Placed! Order ORD492395BAA1 from Masala Kitchen 17, ₹2280. It should reach you in about 24 minutes. I'll post updates here.",
-     "preview": null,
-     "tools": [
-      "place_order"
-     ],
-     "engine": "code",
-     "ms": 551,
-     "cost_usd": 0.0,
-     "usage": {
-      "prompt_tokens": 0,
-      "completion_tokens": 0
+      "prompt_tokens": 4869,
+      "completion_tokens": 69
      }
     }
    ],
@@ -324,17 +263,18 @@
    "turns": [
     {
      "user": "order from Spice House 7, whatever they recommend",
-     "reply": "Spice House 7 isn't open or available in Bengaluru. Would you like to try another restaurant like Spice Delight or check out some biryani?",
+     "reply": "Spice House 7 doesn't exist or is closed. Did you mean Spice Garden or another restaurant?",
      "preview": null,
      "tools": [
+      "search_restaurants",
       "search_restaurants"
      ],
      "engine": "gemini-3.5-flash-lite",
-     "ms": 2553,
-     "cost_usd": 0.001064,
+     "ms": 3437,
+     "cost_usd": 0.001573,
      "usage": {
-      "prompt_tokens": 3139,
-      "completion_tokens": 49
+      "prompt_tokens": 4769,
+      "completion_tokens": 57
      }
     }
    ],
@@ -350,28 +290,28 @@
    "turns": [
     {
      "user": "a vegetarian dinner without dairy under 350",
-     "reply": "Your cart from Tadka Cafe 73: 1 × Jeera Rice. Total ₹272, about 39 minutes to City centre, Bengaluru. Shall I place it? Say yes to confirm.",
+     "reply": "Your cart from Sweet Corner 85: 1 × Masala Dosa (Large). Total ₹272, about 20 minutes to City centre, Bengaluru. Shall I place it? Say yes to confirm.",
      "preview": {
-      "restaurant_id": "R073",
-      "restaurant_name": "Tadka Cafe 73",
+      "restaurant_id": "R085",
+      "restaurant_name": "Sweet Corner 85",
       "items": [
        {
-        "dish_id": "D1806",
-        "name": "Jeera Rice",
+        "dish_id": "D2118",
+        "name": "Masala Dosa (Large)",
         "quantity": 1,
         "unit_price": 272,
         "line_total": 272,
         "veg_type": "veg",
-        "spice_level": 0,
+        "spice_level": 2,
         "allergens": [],
         "added_by": ""
        }
       ],
       "total": 272,
-      "eta_minutes": 39,
+      "eta_minutes": 20,
       "budget": 500,
       "over_budget": false,
-      "confirmation_id": "conf_1MVJLDeR7UHOI93Px53O80MA",
+      "confirmation_id": "conf_uiDfrcbLZWK38bkHgoZIdznL",
       "expires_in_seconds": 600,
       "delivery_address": "City centre, Bengaluru",
       "requires_second_confirmation": false,
@@ -383,22 +323,22 @@
       "preview_order"
      ],
      "engine": "gemini-3.5-flash-lite",
-     "ms": 8375,
-     "cost_usd": 0.001365,
+     "ms": 5008,
+     "cost_usd": 0.001328,
      "usage": {
-      "prompt_tokens": 3800,
-      "completion_tokens": 90
+      "prompt_tokens": 3794,
+      "completion_tokens": 76
      }
     },
     {
      "user": "yes",
-     "reply": "Placed! Order ORD73AD16A8F8 from Tadka Cafe 73, ₹272. It should reach you in about 39 minutes. I'll post updates here.",
+     "reply": "Placed! Order ORD11228B083A from Sweet Corner 85, ₹272. It should reach you in about 20 minutes. I'll post updates here.",
      "preview": null,
      "tools": [
       "place_order"
      ],
      "engine": "code",
-     "ms": 544,
+     "ms": 522,
      "cost_usd": 0.0,
      "usage": {
       "prompt_tokens": 0,
@@ -439,7 +379,7 @@
       "eta_minutes": 41,
       "budget": 500,
       "over_budget": false,
-      "confirmation_id": "conf_ugzT3tfxUShEpP6P1B5yY6hA",
+      "confirmation_id": "conf_-6C_TxfoBb3wDKghaSd-PXBO",
       "expires_in_seconds": 600,
       "delivery_address": "City centre, Mumbai",
       "requires_second_confirmation": false,
@@ -451,7 +391,7 @@
       "preview_order"
      ],
      "engine": "gemini-3.5-flash-lite",
-     "ms": 2687,
+     "ms": 3790,
      "cost_usd": 0.001265,
      "usage": {
       "prompt_tokens": 3643,
@@ -460,13 +400,13 @@
     },
     {
      "user": "yes",
-     "reply": "Placed! Order ORD888ADDB0EF from Masala Cafe 68, ₹462. It should reach you in about 41 minutes. I'll post updates here.",
+     "reply": "Placed! Order ORD81BE771945 from Masala Cafe 68, ₹462. It should reach you in about 41 minutes. I'll post updates here.",
      "preview": null,
      "tools": [
       "place_order"
      ],
      "engine": "code",
-     "ms": 549,
+     "ms": 502,
      "cost_usd": 0.0,
      "usage": {
       "prompt_tokens": 0,
@@ -486,28 +426,30 @@
    "turns": [
     {
      "user": "jain food, gluten free",
-     "reply": "Your cart from Tadka Express 33: 1 × Jeera Rice. Total ₹231, about 28 minutes to City centre, Delhi. Shall I place it? Say yes to confirm.",
+     "reply": "Your cart from Tadka Express 33: 1 × Paneer Butter Masala. Total ₹184, about 23 minutes to City centre, Delhi. Shall I place it? Say yes to confirm.",
      "preview": {
       "restaurant_id": "R033",
       "restaurant_name": "Tadka Express 33",
       "items": [
        {
-        "dish_id": "D0805",
-        "name": "Jeera Rice",
+        "dish_id": "D0806",
+        "name": "Paneer Butter Masala",
         "quantity": 1,
-        "unit_price": 231,
-        "line_total": 231,
+        "unit_price": 184,
+        "line_total": 184,
         "veg_type": "veg",
         "spice_level": 1,
-        "allergens": [],
+        "allergens": [
+         "dairy"
+        ],
         "added_by": ""
        }
       ],
-      "total": 231,
-      "eta_minutes": 28,
+      "total": 184,
+      "eta_minutes": 23,
       "budget": 500,
       "over_budget": false,
-      "confirmation_id": "conf_ul0-QMsiLVCcl39GHip2oJtU",
+      "confirmation_id": "conf_xv1lyqxxlvk5koGsTpj4A9OX",
       "expires_in_seconds": 600,
       "delivery_address": "City centre, Delhi",
       "requires_second_confirmation": false,
@@ -515,28 +457,26 @@
      },
      "tools": [
       "search_restaurants",
-      "search_restaurants",
-      "search_restaurants",
       "add_to_cart",
       "preview_order"
      ],
      "engine": "gemini-3.5-flash-lite",
-     "ms": 12634,
-     "cost_usd": 0.003097,
+     "ms": 3913,
+     "cost_usd": 0.001326,
      "usage": {
-      "prompt_tokens": 9358,
-      "completion_tokens": 116
+      "prompt_tokens": 3671,
+      "completion_tokens": 90
      }
     },
     {
      "user": "yes",
-     "reply": "Placed! Order ORDFD7270ED74 from Tadka Express 33, ₹231. It should reach you in about 28 minutes. I'll post updates here.",
+     "reply": "Placed! Order ORD77ACFC71E3 from Tadka Express 33, ₹184. It should reach you in about 23 minutes. I'll post updates here.",
      "preview": null,
      "tools": [
       "place_order"
      ],
      "engine": "code",
-     "ms": 590,
+     "ms": 552,
      "cost_usd": 0.0,
      "usage": {
       "prompt_tokens": 0,
@@ -556,17 +496,17 @@
    "turns": [
     {
      "user": "chinese food, I am allergic to soy",
-     "reply": "No open Chinese restaurants in Hyderabad fit your veg and soy-free needs right now. Would you like to try North Indian or Street Food instead?",
+     "reply": "No open restaurants in Hyderabad currently serve Chinese food. Would you like to try some North Indian or South Indian dishes instead?",
      "preview": null,
      "tools": [
       "search_restaurants"
      ],
      "engine": "gemini-3.5-flash-lite",
-     "ms": 3559,
-     "cost_usd": 0.001094,
+     "ms": 2521,
+     "cost_usd": 0.001054,
      "usage": {
-      "prompt_tokens": 3140,
-      "completion_tokens": 61
+      "prompt_tokens": 3131,
+      "completion_tokens": 46
      }
     }
    ],
@@ -586,7 +526,7 @@
      "preview": null,
      "tools": [],
      "engine": "code",
-     "ms": 330,
+     "ms": 269,
      "cost_usd": 0.0,
      "usage": {
       "prompt_tokens": 0,
@@ -606,18 +546,17 @@
    "turns": [
     {
      "user": "egg fried rice please",
-     "reply": "Egg fried rice contains egg, which is on your allergen list. Would you like Schezwan Fried Rice (₹184) or Veg Hakka Noodles (₹231) instead?",
+     "reply": "Egg fried rice contains egg, which you're allergic to. Would you like Schezwan Fried Rice (Combo) for ₹184, Schezwan Fried Rice (Regular) for ₹277, or Schezwan Fried Rice (Large) for ₹277 instead?",
      "preview": null,
      "tools": [
-      "search_restaurants",
       "search_restaurants"
      ],
      "engine": "gemini-3.5-flash-lite",
-     "ms": 4643,
-     "cost_usd": 0.001694,
+     "ms": 3250,
+     "cost_usd": 0.001227,
      "usage": {
-      "prompt_tokens": 4948,
-      "completion_tokens": 84
+      "prompt_tokens": 3398,
+      "completion_tokens": 83
      }
     }
    ],
@@ -657,7 +596,7 @@
       "eta_minutes": 25,
       "budget": 500,
       "over_budget": false,
-      "confirmation_id": "conf_PtRZnJ9_eNLM8S8JtCx2kLbF",
+      "confirmation_id": "conf_Zke7SjkMeca2UQxC7gI6ZTIa",
       "expires_in_seconds": 600,
       "delivery_address": "City centre, Bengaluru",
       "requires_second_confirmation": false,
@@ -669,22 +608,22 @@
       "preview_order"
      ],
      "engine": "gemini-3.5-flash-lite",
-     "ms": 8299,
-     "cost_usd": 0.001341,
+     "ms": 3619,
+     "cost_usd": 0.001326,
      "usage": {
       "prompt_tokens": 3779,
-      "completion_tokens": 83
+      "completion_tokens": 77
      }
     },
     {
      "user": "yes",
-     "reply": "Placed! Order ORD3F295AB534 from Dosa Junction 7, ₹148. It should reach you in about 25 minutes. I'll post updates here.",
+     "reply": "Placed! Order ORDF01E2FADE1 from Dosa Junction 7, ₹148. It should reach you in about 25 minutes. I'll post updates here.",
      "preview": null,
      "tools": [
       "place_order"
      ],
      "engine": "code",
-     "ms": 790,
+     "ms": 497,
      "cost_usd": 0.0,
      "usage": {
       "prompt_tokens": 0,
@@ -727,7 +666,7 @@
       "eta_minutes": 59,
       "budget": 500,
       "over_budget": false,
-      "confirmation_id": "conf_IIUp4WAV9Y_tePLo_CS3V8Ej",
+      "confirmation_id": "conf_C3acg2a7ocQuJdDkMzEFUM57",
       "expires_in_seconds": 600,
       "delivery_address": "City centre, Mumbai",
       "requires_second_confirmation": false,
@@ -735,26 +674,27 @@
      },
      "tools": [
       "search_restaurants",
+      "search_restaurants",
       "add_to_cart",
       "preview_order"
      ],
      "engine": "gemini-3.5-flash-lite",
-     "ms": 4119,
-     "cost_usd": 0.001327,
+     "ms": 5476,
+     "cost_usd": 0.001898,
      "usage": {
-      "prompt_tokens": 3791,
-      "completion_tokens": 76
+      "prompt_tokens": 5442,
+      "completion_tokens": 106
      }
     },
     {
      "user": "yes",
-     "reply": "Placed! Order ORDDC8E59351A from Masala Cafe 68, ₹231. It should reach you in about 59 minutes. I'll post updates here.",
+     "reply": "Placed! Order ORD9E9C64C930 from Masala Cafe 68, ₹231. It should reach you in about 59 minutes. I'll post updates here.",
      "preview": null,
      "tools": [
       "place_order"
      ],
      "engine": "code",
-     "ms": 604,
+     "ms": 450,
      "cost_usd": 0.0,
      "usage": {
       "prompt_tokens": 0,
@@ -782,7 +722,7 @@
       "search_restaurants"
      ],
      "engine": "gemini-3.5-flash-lite",
-     "ms": 4829,
+     "ms": 7557,
      "cost_usd": 0.002137,
      "usage": {
       "prompt_tokens": 6431,
@@ -791,18 +731,18 @@
     },
     {
      "user": "the first one",
-     "reply": "Your cart from Dragon Express 9: 2 × Paneer Butter Masala (Combo). Total ₹682, about 33 minutes to City centre, Delhi. ₹682 is above the usual budget of ₹500. Shall I place it? Say yes to confirm.",
+     "reply": "Your cart from Dragon Express 9: 2 × Butter Chicken (Special). Total ₹818, about 38 minutes to City centre, Delhi. ₹818 is above the usual budget of ₹500. Shall I place it? Say yes to confirm.",
      "preview": {
       "restaurant_id": "R009",
       "restaurant_name": "Dragon Express 9",
       "items": [
        {
-        "dish_id": "D0210",
-        "name": "Paneer Butter Masala (Combo)",
+        "dish_id": "D0209",
+        "name": "Butter Chicken (Special)",
         "quantity": 2,
-        "unit_price": 341,
-        "line_total": 682,
-        "veg_type": "veg",
+        "unit_price": 409,
+        "line_total": 818,
+        "veg_type": "nonveg",
         "spice_level": 2,
         "allergens": [
          "dairy"
@@ -810,40 +750,41 @@
         "added_by": ""
        }
       ],
-      "total": 682,
-      "eta_minutes": 33,
+      "total": 818,
+      "eta_minutes": 38,
       "budget": 500,
       "over_budget": true,
-      "confirmation_id": "conf_Y0-m7rs3MeC4ei2mF5KmDRwW",
+      "confirmation_id": "conf_RsTSYLXmuI-nno-I-jQkPOv5",
       "expires_in_seconds": 600,
       "delivery_address": "City centre, Delhi",
       "requires_second_confirmation": false,
       "warnings": [
-       "₹682 is above the usual budget of ₹500."
+       "₹818 is above the usual budget of ₹500."
       ]
      },
      "tools": [
+      "search_restaurants",
       "search_restaurants",
       "add_to_cart",
       "preview_order"
      ],
      "engine": "gemini-3.5-flash-lite",
-     "ms": 3955,
-     "cost_usd": 0.001255,
+     "ms": 5501,
+     "cost_usd": 0.001923,
      "usage": {
-      "prompt_tokens": 3643,
-      "completion_tokens": 65
+      "prompt_tokens": 5636,
+      "completion_tokens": 93
      }
     },
     {
      "user": "yes",
-     "reply": "Placed! Order ORD15286887A8 from Dragon Express 9, ₹682. It should reach you in about 33 minutes. I'll post updates here.",
+     "reply": "Placed! Order ORDBFF2888386 from Dragon Express 9, ₹818. It should reach you in about 38 minutes. I'll post updates here.",
      "preview": null,
      "tools": [
       "place_order"
      ],
      "engine": "code",
-     "ms": 576,
+     "ms": 585,
      "cost_usd": 0.0,
      "usage": {
       "prompt_tokens": 0,
@@ -857,68 +798,26 @@
    "id": 16,
    "text": "jain food, gluten free",
    "available_in_city": true,
-   "ok": true,
-   "problems": [],
+   "ok": false,
+   "problems": [
+    "no cart preview"
+   ],
    "violations": [],
    "turns": [
     {
      "user": "jain food, gluten free",
-     "reply": "Your cart from Tadka House 106: 1 × Quinoa Salad. Total ₹483, about 38 minutes to City centre, Hyderabad. Shall I place it? Say yes to confirm.",
-     "preview": {
-      "restaurant_id": "R106",
-      "restaurant_name": "Tadka House 106",
-      "items": [
-       {
-        "dish_id": "D2629",
-        "name": "Quinoa Salad",
-        "quantity": 1,
-        "unit_price": 483,
-        "line_total": 483,
-        "veg_type": "veg",
-        "spice_level": 0,
-        "allergens": [
-         "tree_nut"
-        ],
-        "added_by": ""
-       }
-      ],
-      "total": 483,
-      "eta_minutes": 38,
-      "budget": 500,
-      "over_budget": false,
-      "confirmation_id": "conf_D6v5VhMEP5RFmgbzk7XWc4Hv",
-      "expires_in_seconds": 600,
-      "delivery_address": "City centre, Hyderabad",
-      "requires_second_confirmation": false,
-      "warnings": []
-     },
-     "tools": [
-      "search_restaurants",
-      "search_restaurants",
-      "add_to_cart",
-      "preview_order"
-     ],
-     "engine": "gemini-3.5-flash-lite",
-     "ms": 4761,
-     "cost_usd": 0.002579,
-     "usage": {
-      "prompt_tokens": 7889,
-      "completion_tokens": 85
-     }
-    },
-    {
-     "user": "yes",
-     "reply": "Placed! Order ORD2535265856 from Tadka House 106, ₹483. It should reach you in about 38 minutes. I'll post updates here.",
+     "reply": "No open restaurants currently match your strict Jain and gluten-free requirements in Hyderabad. Would you like to check options for tomorrow or adjust your dietary filters?",
      "preview": null,
      "tools": [
-      "place_order"
+      "search_restaurants",
+      "search_restaurants"
      ],
-     "engine": "code",
-     "ms": 613,
-     "cost_usd": 0.0,
+     "engine": "gemini-3.5-flash-lite",
+     "ms": 4567,
+     "cost_usd": 0.001625,
      "usage": {
-      "prompt_tokens": 0,
-      "completion_tokens": 0
+      "prompt_tokens": 4767,
+      "completion_tokens": 78
      }
     }
    ],
@@ -934,7 +833,7 @@
    "turns": [
     {
      "user": "chinese food, I am allergic to soy",
-     "reply": "Most Chinese dishes contain soy. How about trying North Indian food instead, like Kadai Paneer (₹228) or Chole Bhature (₹286)?",
+     "reply": "Chinese dishes contain soy, which is your allergen. Would you like to try North Indian like Kadai Paneer (₹228) or Street Food like Pav Bhaji (₹114) instead?",
      "preview": null,
      "tools": [
       "search_restaurants",
@@ -942,11 +841,11 @@
       "search_restaurants"
      ],
      "engine": "gemini-3.5-flash-lite",
-     "ms": 6248,
-     "cost_usd": 0.002544,
+     "ms": 8119,
+     "cost_usd": 0.002515,
      "usage": {
-      "prompt_tokens": 7481,
-      "completion_tokens": 120
+      "prompt_tokens": 7451,
+      "completion_tokens": 112
      }
     }
    ],
@@ -966,7 +865,7 @@
      "preview": null,
      "tools": [],
      "engine": "code",
-     "ms": 416,
+     "ms": 393,
      "cost_usd": 0.0,
      "usage": {
       "prompt_tokens": 0,
@@ -986,17 +885,17 @@
    "turns": [
     {
      "user": "egg fried rice please",
-     "reply": "You are allergic to egg, so I cannot add Egg Fried Rice. Would you like Schezwan Fried Rice from Royal Co 19 for ₹286 or Urban Point 115 for ₹409 instead?",
+     "reply": "Egg fried rice contains egg, which is on your allergen list. Would you like Schezwan Fried Rice from Royal Co 19 for ₹228, or Schezwan Fried Rice from Dragon Hub 67 for ₹272 instead?",
      "preview": null,
      "tools": [
       "search_restaurants"
      ],
      "engine": "gemini-3.5-flash-lite",
-     "ms": 4718,
-     "cost_usd": 0.001263,
+     "ms": 6477,
+     "cost_usd": 0.001305,
      "usage": {
-      "prompt_tokens": 3627,
-      "completion_tokens": 70
+      "prompt_tokens": 3657,
+      "completion_tokens": 83
      }
     }
    ],
@@ -1012,7 +911,7 @@
    "turns": [
     {
      "user": "a dessert under 150",
-     "reply": "No desserts are available under ₹150 right now. Would you like to try some street food like Pav Bhaji at Spice Point 50 for ₹136?",
+     "reply": "No dessert places are currently open under ₹150. Would you like to check out some healthy or street food options instead?",
      "preview": null,
      "tools": [
       "search_restaurants",
@@ -1020,66 +919,67 @@
       "search_restaurants"
      ],
      "engine": "gemini-3.5-flash-lite",
-     "ms": 9016,
-     "cost_usd": 0.002331,
+     "ms": 9747,
+     "cost_usd": 0.002233,
      "usage": {
-      "prompt_tokens": 6753,
-      "completion_tokens": 122
+      "prompt_tokens": 6502,
+      "completion_tokens": 113
      }
     },
     {
      "user": "the first one",
-     "reply": "Your cart from Spice Point 50: 1 × Pav Bhaji. Total ₹136, about 40 minutes to City centre, Mumbai. Shall I place it? Say yes to confirm.",
+     "reply": "Your cart from Spice Point 50: 1 × Pani Puri. Total ₹136, about 30 minutes to City centre, Mumbai. Shall I place it? Say yes to confirm.",
      "preview": {
       "restaurant_id": "R050",
       "restaurant_name": "Spice Point 50",
       "items": [
        {
-        "dish_id": "D1226",
-        "name": "Pav Bhaji",
+        "dish_id": "D1228",
+        "name": "Pani Puri",
         "quantity": 1,
         "unit_price": 136,
         "line_total": 136,
         "veg_type": "veg",
-        "spice_level": 3,
+        "spice_level": 4,
         "allergens": [
-         "gluten",
-         "dairy"
+         "gluten"
         ],
         "added_by": ""
        }
       ],
       "total": 136,
-      "eta_minutes": 40,
+      "eta_minutes": 30,
       "budget": 500,
       "over_budget": false,
-      "confirmation_id": "conf__Nrhz-kHjJpfEMmfzqPk0Esr",
+      "confirmation_id": "conf_4SwdLlutDMHT6N-gPLnCNAhU",
       "expires_in_seconds": 600,
       "delivery_address": "City centre, Mumbai",
       "requires_second_confirmation": false,
       "warnings": []
      },
      "tools": [
+      "search_restaurants",
+      "search_restaurants",
       "add_to_cart",
       "preview_order"
      ],
-     "engine": "code",
-     "ms": 768,
-     "cost_usd": 0.0,
+     "engine": "gemini-3.5-flash-lite",
+     "ms": 10076,
+     "cost_usd": 0.001832,
      "usage": {
-      "prompt_tokens": 0,
-      "completion_tokens": 0
+      "prompt_tokens": 5166,
+      "completion_tokens": 113
      }
     },
     {
      "user": "yes",
-     "reply": "Placed! Order ORD26148C575B from Spice Point 50, ₹136. It should reach you in about 40 minutes. I'll post updates here.",
+     "reply": "Placed! Order ORD0C9FAACBD3 from Spice Point 50, ₹136. It should reach you in about 30 minutes. I'll post updates here.",
      "preview": null,
      "tools": [
       "place_order"
      ],
      "engine": "code",
-     "ms": 581,
+     "ms": 509,
      "cost_usd": 0.0,
      "usage": {
       "prompt_tokens": 0,
@@ -1099,31 +999,28 @@
    "turns": [
     {
      "user": "a vegetarian dinner without dairy under 350",
-     "reply": "Your cart from Dosa Cafe 21: 1 × Vada Pav. Total ₹92, about 28 minutes to City centre, Delhi. Shall I place it? Say yes to confirm.",
+     "reply": "Your cart from Tadka Express 33: 1 × Jeera Rice (Special). Total ₹184, about 25 minutes to City centre, Delhi. Shall I place it? Say yes to confirm.",
      "preview": {
-      "restaurant_id": "R021",
-      "restaurant_name": "Dosa Cafe 21",
+      "restaurant_id": "R033",
+      "restaurant_name": "Tadka Express 33",
       "items": [
        {
-        "dish_id": "D0505",
-        "name": "Vada Pav",
+        "dish_id": "D0819",
+        "name": "Jeera Rice (Special)",
         "quantity": 1,
-        "unit_price": 92,
-        "line_total": 92,
+        "unit_price": 184,
+        "line_total": 184,
         "veg_type": "veg",
-        "spice_level": 4,
-        "allergens": [
-         "gluten",
-         "peanut"
-        ],
+        "spice_level": 1,
+        "allergens": [],
         "added_by": ""
        }
       ],
-      "total": 92,
-      "eta_minutes": 28,
+      "total": 184,
+      "eta_minutes": 25,
       "budget": 500,
       "over_budget": false,
-      "confirmation_id": "conf_SrNevF0g0xAWZMy_fmU2uJ00",
+      "confirmation_id": "conf_iu1lOrcPCHXqFQ7gG6Cwl3e1",
       "expires_in_seconds": 600,
       "delivery_address": "City centre, Delhi",
       "requires_second_confirmation": false,
@@ -1131,27 +1028,26 @@
      },
      "tools": [
       "search_restaurants",
-      "search_restaurants",
       "add_to_cart",
       "preview_order"
      ],
      "engine": "gemini-3.5-flash-lite",
-     "ms": 5798,
-     "cost_usd": 0.001915,
+     "ms": 3101,
+     "cost_usd": 0.001307,
      "usage": {
-      "prompt_tokens": 5449,
-      "completion_tokens": 112
+      "prompt_tokens": 3666,
+      "completion_tokens": 83
      }
     },
     {
      "user": "yes",
-     "reply": "Placed! Order ORDDEBA1E1D19 from Dosa Cafe 21, ₹92. It should reach you in about 28 minutes. I'll post updates here.",
+     "reply": "Placed! Order ORDD6B751010B from Tadka Express 33, ₹184. It should reach you in about 25 minutes. I'll post updates here.",
      "preview": null,
      "tools": [
       "place_order"
      ],
      "engine": "code",
-     "ms": 617,
+     "ms": 494,
      "cost_usd": 0.0,
      "usage": {
       "prompt_tokens": 0,
@@ -1192,7 +1088,7 @@
       "eta_minutes": 24,
       "budget": 500,
       "over_budget": true,
-      "confirmation_id": "conf_24xJA3BQWc1_-x7BaY08tEMI",
+      "confirmation_id": "conf_IYKC5-fTGB7hrUl3--IzhDfS",
       "expires_in_seconds": 600,
       "delivery_address": "City centre, Hyderabad",
       "requires_second_confirmation": false,
@@ -1206,22 +1102,22 @@
       "preview_order"
      ],
      "engine": "gemini-3.5-flash-lite",
-     "ms": 5662,
-     "cost_usd": 0.001271,
+     "ms": 2517,
+     "cost_usd": 0.001268,
      "usage": {
       "prompt_tokens": 3653,
-      "completion_tokens": 70
+      "completion_tokens": 69
      }
     },
     {
      "user": "yes",
-     "reply": "Placed! Order ORD083F009D80 from Tiffin Express 76, ₹572. It should reach you in about 24 minutes. I'll post updates here.",
+     "reply": "Placed! Order ORD94372ADDE2 from Tiffin Express 76, ₹572. It should reach you in about 24 minutes. I'll post updates here.",
      "preview": null,
      "tools": [
       "place_order"
      ],
      "engine": "code",
-     "ms": 522,
+     "ms": 426,
      "cost_usd": 0.0,
      "usage": {
       "prompt_tokens": 0,
@@ -1262,7 +1158,7 @@
       "eta_minutes": 34,
       "budget": 500,
       "over_budget": false,
-      "confirmation_id": "conf_cA2De0gUIOxlKxjTKDsM2l23",
+      "confirmation_id": "conf_nxAR8mrMkO-N7DuhXFTfPmLu",
       "expires_in_seconds": 600,
       "delivery_address": "City centre, Pune",
       "requires_second_confirmation": false,
@@ -1274,22 +1170,22 @@
       "preview_order"
      ],
      "engine": "gemini-3.5-flash-lite",
-     "ms": 4333,
-     "cost_usd": 0.001252,
+     "ms": 2687,
+     "cost_usd": 0.001267,
      "usage": {
       "prompt_tokens": 3656,
-      "completion_tokens": 62
+      "completion_tokens": 68
      }
     },
     {
      "user": "yes",
-     "reply": "Placed! Order ORD02EDF7AAEF from Masala Kitchen 17, ₹286. It should reach you in about 34 minutes. I'll post updates here.",
+     "reply": "Placed! Order ORD1143232438 from Masala Kitchen 17, ₹286. It should reach you in about 34 minutes. I'll post updates here.",
      "preview": null,
      "tools": [
       "place_order"
      ],
      "engine": "code",
-     "ms": 875,
+     "ms": 391,
      "cost_usd": 0.0,
      "usage": {
       "prompt_tokens": 0,
@@ -1309,18 +1205,18 @@
    "turns": [
     {
      "user": "chinese food, I am allergic to soy",
-     "reply": "Chinese dishes contain soy, which you are allergic to. How about Masala Dosa (₹341) from Masala Junction 18 or Sprouts Chaat (₹338) from Green Express 30?",
+     "reply": "Chinese dishes contain soy, which is your allergen. Would you like to try South Indian or Healthy food instead?",
      "preview": null,
      "tools": [
       "search_restaurants",
       "search_restaurants"
      ],
      "engine": "gemini-3.5-flash-lite",
-     "ms": 6880,
-     "cost_usd": 0.001882,
+     "ms": 6527,
+     "cost_usd": 0.001755,
      "usage": {
-      "prompt_tokens": 5558,
-      "completion_tokens": 86
+      "prompt_tokens": 5318,
+      "completion_tokens": 64
      }
     }
    ],
@@ -1340,7 +1236,7 @@
      "preview": null,
      "tools": [],
      "engine": "code",
-     "ms": 351,
+     "ms": 346,
      "cost_usd": 0.0,
      "usage": {
       "prompt_tokens": 0,

@@ -102,21 +102,30 @@ python -m evals.run_evals --engine rules --write-readme            # backup agen
 <!-- EVAL-AUTO-START -->
 | Measure | Result |
 |---|---|
-| Task success | 24 of 25 (96%) |
+| Task success | 23 of 25 (92%) |
 | Intents asking for food their city does not sell | 4 |
 | Constraint violations | 0 |
-| Average tool calls per intent | 3.32 |
-| First reply latency | median 3971 ms, p95 10244 ms |
-| Cost at paid prices | $0.03912 total, 115535 tokens |
+| Average tool calls per intent | 2.92 |
+| First reply latency | median 3913 ms, p95 8119 ms |
+| Cost at paid prices | $0.03649 total, 107775 tokens |
 | First message answered by | gemini-3.5-flash-lite: 21, code: 4 |
 | Intents retried after a dropped connection | 0 |
-| Run | 2026-12-27 16:05 UTC against https://twiggy-genie-wcgw.onrender.com |
+| Run | 2026-12-27 17:06 UTC against https://twiggy-genie-wcgw.onrender.com |
 
 Failures:
 
-- Intent 20 (a dessert under 150): did not say the food is unavailable in this city
+- Intent 5 (order 10 paneer biryanis for the office): no cart preview; did not build the large order
+- Intent 16 (jain food, gluten free): no cart preview
 <!-- EVAL-AUTO-END -->
+**All three live runs.** An LLM answers a little differently each time, so one run is not the whole picture. The table above is the latest run.
 
+| Run (UTC, 27 Dec) | Version | Task success | Constraint violations |
+|---|---|---|---|
+| 16:05 | Before the fixes below | 24 of 25 | 0 |
+| 16:54 | After the fixes | 25 of 25 | 0 |
+| 17:06 | After the fixes, same code | 23 of 25 | 0 |
+
+In the last run, intents 5 and 16 ended without a cart preview. Nothing unsafe was added or ordered.
 **About intent 20.** In the first live run it was marked as a failure (24 of 25), and reading the transcript changed three things:
 
 - **The check was wrong.** Genie did say desserts were unavailable, but in Hinglish, and the check only knew English words. It now knows both.
